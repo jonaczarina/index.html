@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Calculator Philippines</title>
+    <!-- Tailwind CSS for a modern, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }
+        .container {
+            max-width: 900px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .input-group label {
+            font-weight: 500;
+        }
+        .input-group input, .input-group select {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            width: 100%;
+        }
+        .result-box {
+            background-color: #f0fdf4;
+            border: 2px solid #34d399;
+            border-radius: 12px;
+        }
+        .result-item {
+            border-bottom: 1px dashed #d1fae5;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        .source-info {
+            background-color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        .source-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .source-info p, .source-info ul {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-6">
+    <div class="container mx-auto p-4">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">My Carbon Footprint</h1>
+            <p class="text-xl text-gray-600">Calculate your personal GHG emissions from daily life in the Philippines.</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Input Card -->
+            <div class="card p-8 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-700 mb-6">Enter Your Data</h2>
+                    
+                    <!-- Electricity Section -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-600 mb-2">1. Electricity Consumption (Monthly)</h3>
+                        <div class="input-group">
+                            <label for="electricity-kwh" class="block mb-1 text-gray-700">Monthly Kilowatt-hours (kWh) used per person:</label>
+                            <input type="number" id="electricity-kwh" placeholder="e.g., 200 kWh" min="0" value="0" class="focus:ring-green-500 focus:border-green-500">
+                            <small class="text-gray-500 mt-1 block">A typical household in the Philippines uses around 200 kWh/month. Divide this by the number of people in your home for a per-person estimate.</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Transportation Section -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-600 mb-2">2. Transportation (Weekly)</h3>
+                        <!-- Car Travel -->
+                        <div class="input-group mb-4">
+                            <label for="car-distance" class="block mb-1 text-gray-700">Car travel distance (km):</label>
+                            <input type="number" id="car-distance" placeholder="e.g., 100 km" min="0" value="0" class="focus:ring-green-500 focus:border-green-500">
+                        </div>
+                        <div class="input-group mb-4">
+                            <label for="car-fuel" class="block mb-1 text-gray-700">Car fuel type:</label>
+                            <select id="car-fuel" class="focus:ring-green-500 focus:border-green-500">
+                                <option value="gasoline">Gasoline</option>
+                                <option value="diesel">Diesel</option>
+                            </select>
+                        </div>
+
+                        <!-- Public Transport -->
+                        <div class="mb-4">
+                            <h4 class="text-base font-medium text-gray-600 mb-2">Public transport distances (km):</h4>
+                            <div class="input-group mb-2">
+                                <label for="bus-distance" class="block mb-1 text-gray-700">Bus:</label>
+                                <input type="number" id="bus-distance" placeholder="e.g., 50 km" min="0" value="0" class="focus:ring-green-500 focus:border-green-500">
+                            </div>
+                            <div class="input-group mb-2">
+                                <label for="jeepney-distance" class="block mb-1 text-gray-700">Jeepney:</label>
+                                <input type="number" id="jeepney-distance" placeholder="e.g., 50 km" min="0" value="0" class="focus:ring-green-500 focus:border-green-500">
+                            </div>
+                            <div class="input-group mb-2">
+                                <label for="tricycle-distance" class="block mb-1 text-gray-700">Tricycle:</label>
+                                <input type="number" id="tricycle-distance" placeholder="e.g., 50 km" min="0" value="0" class="focus:ring-green-500 focus:border-green-500">
+                            </div>
+                            <div class="input-group">
+                                <label for="lrt-mrt-distance" class="block mb-1 text-gray-700">LRT/MRT:</label>
+                                <input type="number" id="lrt-mrt-distance" placeholder="e.g., 50 km" min="0" value="0" class="focus:ring-green-500 focus:border-green-500">
+                            </div>
+                        </div>
+                        
+                        <!-- Flight Travel -->
+                        <div class="input-group">
+                            <label for="flight-distance" class="block mb-1 text-gray-700">Flight distance (km):</label>
+                            <input type="number" id="flight-distance" placeholder="e.g., 500 km (Manila to Cebu)" min="0" value="0" class="focus:ring-green-500 focus:border-green-500">
+                            <small class="text-gray-500 mt-1 block">Enter the total one-way distance for a single trip. A round trip from Manila to Cebu is about 1100 km.</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Food & Waste Section -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-600 mb-2">3. Food & Waste (Weekly)</h3>
+                        <div class="input-group mb-4">
+                            <label for="diet-type" class="block mb-1 text-gray-700">Typical diet type:</label>
+                            <select id="diet-type" class="focus:ring-green-500 focus:border-green-500">
+                                <option value="heavy-meat-seafood">Heavy Meat/Seafood (Tipikal na Lutuing Pinoy)</option>
+                                <option value="balanced-filipino">Balanced Filipino Diet (Katamtamang Pagkain)</option>
+                                <option value="plant-forward-filipino">Plant-Forward Filipino Diet (Mas Gulay, Konting Karne)</option>
+                                <option value="vegetarian">Vegetarian (Walang Karne)</option>
+                                <option value="vegan">Vegan (Walang Produkto Mula sa Hayop)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="waste-weight" class="block mb-1 text-gray-700">Weekly waste disposed (kg):</label>
+                            <input type="number" id="waste-weight" placeholder="e.g., 5 kg" min="0" value="0" class="focus:ring-green-500 focus:border-green-500">
+                            <small class="text-gray-500 mt-1 block">This is an estimate of the waste you dispose of that is not recycled.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results & Sources Card -->
+            <div class="card p-8">
+                <h2 class="text-2xl font-bold text-gray-700 mb-6">Your Monthly Carbon Footprint</h2>
+                
+                <!-- Calculation Results -->
+                <div class="result-box p-6 mb-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Total Footprint: <span id="total-footprint" class="text-green-600">0.00</span> kg CO₂e</h3>
+                    
+                    <div id="breakdown-container">
+                        <div class="result-item py-2 flex justify-between">
+                            <span class="text-gray-700">Electricity:</span>
+                            <span id="electricity-footprint" class="font-semibold text-gray-800">0.00 kg CO₂e</span>
+                        </div>
+                        <div class="result-item py-2 flex justify-between">
+                            <span class="text-gray-700">Car Travel:</span>
+                            <span id="car-footprint" class="font-semibold text-gray-800">0.00 kg CO₂e</span>
+                        </div>
+                        <div class="result-item py-2 flex justify-between">
+                            <span class="text-gray-700">Public Transport:</span>
+                            <span id="public-transport-footprint" class="font-semibold text-gray-800">0.00 kg CO₂e</span>
+                        </div>
+                        <div class="result-item py-2 flex justify-between">
+                            <span class="text-gray-700">Flight Travel:</span>
+                            <span id="flight-footprint" class="font-semibold text-gray-800">0.00 kg CO₂e</span>
+                        </div>
+                        <div class="result-item py-2 flex justify-between">
+                            <span class="text-gray-700">Food & Waste:</span>
+                            <span id="food-waste-footprint" class="font-semibold text-gray-800">0.00 kg CO₂e</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-gray-200">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">Target: <span class="text-blue-600" id="acceptable-monthly-target">0.00</span> kg CO₂e per month</h3>
+                        <p id="target-message" class="text-gray-700 text-sm"></p>
+                    </div>
+                </div>
+
+                <!-- Sources and Methodology -->
+                <div class="source-info">
+                    <h3>Data Sources and Methodology</h3>
+                    <p>The carbon footprint is calculated by multiplying your activity data by a specific emission factor for that activity. All values are in kilograms of carbon dioxide equivalent (kg CO₂e), and the total is presented on a monthly basis.</p>
+                    
+                    <ul class="list-disc list-inside">
+                        <li>
+                            <strong>Electricity:</strong> Based on the Philippines' grid-mix emission factor of <span class="font-bold">0.691 kg CO₂e/kWh</span>.
+                            <br>
+                            <small class="text-gray-600">Source: Climatiq.io (based on the Climate Transparency Report)</small>
+                        </li>
+                        <li>
+                            <strong>Car Travel:</strong> Assumes a typical fuel efficiency of <span class="font-bold">10 km/L for gasoline</span> and <span class="font-bold">12 km/L for diesel</span>.
+                            <br>
+                            - Gasoline: <span class="font-bold">0.232 kg CO₂e/km</span>
+                            <br>
+                            - Diesel: <span class="font-bold">0.223 kg CO₂e/km</span>
+                            <br>
+                            <small class="text-gray-600">Source: Cartrack Philippines for fuel emission factors.</small>
+                        </li>
+                         <li>
+                            <strong>Public Transport:</strong> Emission factors are significantly lower per person due to carrying multiple passengers.
+                            <br>
+                            - Bus: <span class="font-bold">0.02 kg CO₂e/km</span>
+                            <br>
+                            - Jeepney: <span class="font-bold">0.05 kg CO₂e/km</span>
+                            <br>
+                            - Tricycle: <span class="font-bold">0.10 kg CO₂e/km</span>
+                            <br>
+                            - LRT/MRT: <span class="font-bold">0.005 kg CO₂e/km</span>
+                            <br>
+                            <small class="text-gray-600">Source: Estimated based on general public transport data, reflecting higher passenger capacity compared to a private car. LRT/MRT factor is based on the electricity grid mix, distributed across a high passenger load.</small>
+                        </li>
+                        <li>
+                            <strong>Flight Travel:</strong> Based on a global average for economy class, which is a good general estimate: <span class="font-bold">0.09 kg CO₂e/km</span>.
+                            <br>
+                            <small class="text-gray-600">Source: International Council on Clean Transportation (ICCT) 2019 report.</small>
+                        </li>
+                        <li>
+                            <strong>Food & Waste:</strong> Monthly estimates based on global dietary averages and a general waste emission factor.
+                            <br>
+                            - Heavy Meat/Seafood (Tipikal na Lutuing Pinoy): ~<span class="font-bold">100.34 kg CO₂e/month</span>
+                            - Balanced Filipino Diet (Katamtamang Pagkain): ~<span class="font-bold">76.09 kg CO₂e/month</span>
+                            - Plant-Forward Filipino Diet (Mas Gulay, Konting Karne): ~<span class="font-bold">54.74 kg CO₂e/month</span>
+                            - Vegetarian (Walang Karne): ~<span class="font-bold">51.78 kg CO₂e/month</span>
+                            - Vegan (Walang Produkto Mula sa Hayop): ~<span class="font-bold">27.42 kg CO₂e/month</span>
+                            <br>
+                            - Waste (per month): <span class="font-bold">0.2 kg CO₂e/kg</span> of non-recycled waste.
+                            <br>
+                            <small class="text-gray-600">Source: Diet data is simplified from Our World in Data and adjusted for Filipino dietary patterns. Waste factor is a general estimate for mixed organic waste.</small>
+                        </li>
+                        <li>
+                            <strong>Acceptable Monthly Target:</strong> This target is approximately <span class="font-bold">208.93 kg CO₂e per month</span>. This figure represents the monthly personal carbon footprint target to align with the global goal of limiting warming to **1.5°C** by 2030, as per the Paris Agreement.
+                            <br>
+                            <small class="text-gray-600">Source: Hot or Cool Institute, Scientists for Global Responsibility (SGR), Atmosfair.</small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Emission factors in kg CO2e
+            const emissionFactors = {
+                electricity: 0.691, // kg CO2e per kWh, from Climatiq.io for Philippines
+                car: {
+                    gasoline: 0.232, // kg CO2e per km, assuming 10km/L and 2.32 kg CO2e/L
+                    diesel: 0.223, // kg CO2e per km, assuming 12km/L and 2.68 kg CO2e/L
+                },
+                publicTransport: {
+                    bus: 0.02, // kg CO2e per km, estimated
+                    jeepney: 0.05, // kg CO2e per km, estimated
+                    tricycle: 0.10, // kg CO2e per km, estimated
+                    'lrt-mrt': 0.005, // kg CO2e per km, estimated
+                },
+                flight: 0.09, // kg CO2e per km, a general average from ICCT
+                food: {
+                    'heavy-meat-seafood': 3.3, // kg CO2e per day
+                    'balanced-filipino': 2.5,
+                    'plant-forward-filipino': 1.8, // New estimated value
+                    'vegetarian': 1.7,
+                    'vegan': 0.9,
+                },
+                waste: 0.2, // kg CO2e per kg of waste, general estimate
+            };
+
+            // HTML element references
+            const electricityKwhInput = document.getElementById('electricity-kwh');
+            const carDistanceInput = document.getElementById('car-distance');
+            const carFuelSelect = document.getElementById('car-fuel');
+            
+            // Public transport input references
+            const busDistanceInput = document.getElementById('bus-distance');
+            const jeepneyDistanceInput = document.getElementById('jeepney-distance');
+            const tricycleDistanceInput = document.getElementById('tricycle-distance');
+            const lrtMrtDistanceInput = document.getElementById('lrt-mrt-distance');
+
+            const flightDistanceInput = document.getElementById('flight-distance');
+            const dietTypeSelect = document.getElementById('diet-type');
+            const wasteWeightInput = document.getElementById('waste-weight');
+            
+            const totalFootprintElement = document.getElementById('total-footprint');
+            const electricityFootprintElement = document.getElementById('electricity-footprint');
+            const carFootprintElement = document.getElementById('car-footprint');
+            const publicTransportFootprintElement = document.getElementById('public-transport-footprint');
+            const flightFootprintElement = document.getElementById('flight-footprint');
+            const foodWasteFootprintElement = document.getElementById('food-waste-footprint');
+            const acceptableMonthlyTargetElement = document.getElementById('acceptable-monthly-target'); 
+            const targetMessageElement = document.getElementById('target-message');
+
+            // Constants for time conversions
+            const daysInMonth = 30.44;
+            const weeksInMonth = daysInMonth / 7; 
+            const acceptableAnnualTarget = 2500; // kg CO2e per year (2.5 tonnes)
+            const acceptableMonthlyTargetValue = acceptableAnnualTarget / 12; // kg CO2e per month
+
+            // Set the acceptable monthly target display initially
+            acceptableMonthlyTargetElement.textContent = acceptableMonthlyTargetValue.toFixed(2);
+
+
+            // Function to calculate and update the results
+            const calculateFootprint = () => {
+                // Get input values, default to 0 if not a number
+                const monthlyElectricityKwh = parseFloat(electricityKwhInput.value) || 0;
+                const weeklyCarDistance = parseFloat(carDistanceInput.value) || 0;
+                const carFuel = carFuelSelect.value;
+                
+                // Get public transport distances (weekly inputs)
+                const weeklyBusDistance = parseFloat(busDistanceInput.value) || 0;
+                const weeklyJeepneyDistance = parseFloat(jeepneyDistanceInput.value) || 0;
+                const weeklyTricycleDistance = parseFloat(tricycleDistanceInput.value) || 0;
+                const weeklyLrtMrtDistance = parseFloat(lrtMrtDistanceInput.value) || 0;
+
+                const weeklyFlightDistance = parseFloat(flightDistanceInput.value) || 0;
+                const dietType = dietTypeSelect.value;
+                const weeklyWasteWeight = parseFloat(wasteWeightInput.value) || 0;
+
+                // Calculate footprints for each category (all converted to MONTHLY kg CO₂e)
+                const electricityFootprintMonthly = monthlyElectricityKwh * emissionFactors.electricity;
+
+                const carFootprintMonthly = weeklyCarDistance * emissionFactors.car[carFuel] * weeksInMonth;
+                
+                const busFootprintMonthly = weeklyBusDistance * emissionFactors.publicTransport.bus * weeksInMonth;
+                const jeepneyFootprintMonthly = weeklyJeepneyDistance * emissionFactors.publicTransport.jeepney * weeksInMonth;
+                const tricycleFootprintMonthly = weeklyTricycleDistance * emissionFactors.publicTransport.tricycle * weeksInMonth;
+                const lrtMrtFootprintMonthly = weeklyLrtMrtDistance * emissionFactors.publicTransport['lrt-mrt'] * weeksInMonth;
+                const publicTransportFootprintMonthly = busFootprintMonthly + jeepneyFootprintMonthly + tricycleFootprintMonthly + lrtMrtFootprintMonthly;
+                
+                const flightFootprintMonthly = weeklyFlightDistance * emissionFactors.flight * weeksInMonth;
+                
+                // Food is calculated using daily factor * daysInMonth to get monthly
+                const foodFootprintMonthly = emissionFactors.food[dietType] * daysInMonth; 
+                const wasteFootprintMonthly = weeklyWasteWeight * emissionFactors.waste * weeksInMonth; // Weekly input * weeksInMonth = monthly
+                
+                const foodWasteFootprintMonthly = foodFootprintMonthly + wasteFootprintMonthly;
+
+                // Calculate total monthly footprint
+                const totalMonthlyFootprint = electricityFootprintMonthly + carFootprintMonthly + publicTransportFootprintMonthly + flightFootprintMonthly + foodWasteFootprintMonthly;
+
+                // Update the UI with the results, formatted to 2 decimal places
+                electricityFootprintElement.textContent = electricityFootprintMonthly.toFixed(2) + ' kg CO₂e';
+                carFootprintElement.textContent = carFootprintMonthly.toFixed(2) + ' kg CO₂e';
+                publicTransportFootprintElement.textContent = publicTransportFootprintMonthly.toFixed(2) + ' kg CO₂e';
+                flightFootprintElement.textContent = flightFootprintMonthly.toFixed(2) + ' kg CO₂e';
+                foodWasteFootprintElement.textContent = foodWasteFootprintMonthly.toFixed(2) + ' kg CO₂e';
+                totalFootprintElement.textContent = totalMonthlyFootprint.toFixed(2) + ' kg CO₂e';
+
+                // Update the target message
+                if (totalMonthlyFootprint <= acceptableMonthlyTargetValue) {
+                    targetMessageElement.textContent = `Great job! Your estimated monthly carbon footprint is within the acceptable target for a 1.5°C world.`;
+                    targetMessageElement.className = 'text-green-700 text-sm font-semibold';
+                } else {
+                    const difference = (totalMonthlyFootprint - acceptableMonthlyTargetValue).toFixed(2);
+                    targetMessageElement.textContent = `Your estimated monthly carbon footprint is ${difference} kg CO₂e above the acceptable target. Consider ways to reduce your emissions!`;
+                    targetMessageElement.className = 'text-red-700 text-sm font-semibold';
+                }
+            };
+
+            // Add event listeners to all input fields to recalculate on change
+            electricityKwhInput.addEventListener('input', calculateFootprint);
+            carDistanceInput.addEventListener('input', calculateFootprint);
+            carFuelSelect.addEventListener('change', calculateFootprint);
+            
+            // Add new event listeners for public transport inputs
+            busDistanceInput.addEventListener('input', calculateFootprint);
+            jeepneyDistanceInput.addEventListener('input', calculateFootprint);
+            tricycleDistanceInput.addEventListener('input', calculateFootprint);
+            lrtMrtDistanceInput.addEventListener('input', calculateFootprint);
+
+            flightDistanceInput.addEventListener('input', calculateFootprint);
+            dietTypeSelect.addEventListener('change', calculateFootprint);
+            wasteWeightInput.addEventListener('input', calculateFootprint);
+            
+            // Initial calculation
+            calculateFootprint();
+        });
+    </script>
+</body>
+</html>
